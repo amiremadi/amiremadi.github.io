@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.1 — 2026-12-11
+- Refined dark mode surface tokens (`--bg`, `--paper`, `--soft`, `--line`) to deeper neutral charcoal tones so cards and side panels feel calmer and let green accents stand out cleanly.
+- Harmonized LinkedIn buttons and inline links (`.linkedin-cta`, `.linkedin-company`, `.linkedin-inline`) with the site's green-charcoal palette instead of bright blue.
+
 ## v1.4.0 — 2026-12-11
 - Added the Development Activity section (`#activity`) to both Persian and English pages.
 - Added an anonymized GitHub contribution graph widget (`assets/github-activity.css` and `assets/github-activity.js`) backed by static `data/contributions.json`.
