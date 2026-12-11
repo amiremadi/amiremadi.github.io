@@ -1,3 +1,12 @@
+# Changelog
+
+## v1.3.0 — 2026-12-11
+- Added the RootNet logo and a dedicated company profile section.
+- Added the RootNet company LinkedIn page and prominent personal LinkedIn links with a recognizable icon.
+- Added the Managing Director & CEO role in Persian and English.
+- Localized the company website link: rootnet.ir on the Persian page and rootnetai.com on the English page.
+- Improved responsive styling for the RootNet company card and LinkedIn calls to action.
+
 # v1.2.0
 - Added business discovery flow, ten business categories, seven challenge options, local message preview/copy/email.
 - Retained separate technical discussion flow.
