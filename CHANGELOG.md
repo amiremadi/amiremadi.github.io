@@ -1,8 +1,10 @@
 # Changelog
 
+## v1.4.2 — 2026-12-11
+- Restored the original v1.4.0 green-charcoal palette (`#121b1a` / `#1b2825` / `#253b32` in dark mode) and LinkedIn brand styling (`#0a66c2`).
+
 ## v1.4.1 — 2026-12-11
-- Refined dark mode surface tokens (`--bg`, `--paper`, `--soft`, `--line`) to deeper neutral charcoal tones so cards and side panels feel calmer and let green accents stand out cleanly.
-- Harmonized LinkedIn buttons and inline links (`.linkedin-cta`, `.linkedin-company`, `.linkedin-inline`) with the site's green-charcoal palette instead of bright blue.
+- Tested darker neutral charcoal surfaces and muted LinkedIn buttons (reverted in v1.4.2 per owner preference).
 
 ## v1.4.0 — 2026-12-11
 - Added the Development Activity section (`#activity`) to both Persian and English pages.

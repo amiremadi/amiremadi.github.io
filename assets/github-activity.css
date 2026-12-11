@@ -13,11 +13,11 @@
 }
 
 html[data-theme="dark"] .gh-activity-card {
-  --gh-cell-0: #111615;
-  --gh-cell-1: #1b382e;
-  --gh-cell-2: #295d4b;
-  --gh-cell-3: #47997a;
-  --gh-cell-4: #9fd4b6;
+  --gh-cell-0: var(--bg);
+  --gh-cell-1: #1d3c32;
+  --gh-cell-2: #2c6350;
+  --gh-cell-3: #4ea382;
+  --gh-cell-4: #9ad8b6;
 }
 
 .gh-activity-head {
