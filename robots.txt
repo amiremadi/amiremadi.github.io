@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://amiremadi.github.io/sitemap.xml
+Sitemap: https://amiremadi.ir/sitemap.xml
