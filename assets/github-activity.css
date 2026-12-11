@@ -1,0 +1,196 @@
+/* v1.4.0 — Anonymous GitHub Contribution Activity */
+.gh-activity-card {
+  --gh-cell-0: var(--bg);
+  --gh-cell-1: #cbe4d4;
+  --gh-cell-2: #7ec29f;
+  --gh-cell-3: #3b8d6e;
+  --gh-cell-4: #1f5c49;
+
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+html[data-theme="dark"] .gh-activity-card {
+  --gh-cell-0: var(--bg);
+  --gh-cell-1: #1d3c32;
+  --gh-cell-2: #2c6350;
+  --gh-cell-3: #4ea382;
+  --gh-cell-4: #9ad8b6;
+}
+
+.gh-activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.gh-activity-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.gh-activity-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gh-graph-scroll {
+  overflow-x: auto;
+  padding: 6px 2px 8px;
+}
+
+.gh-graph-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  direction: ltr;
+}
+
+.gh-graph-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 16px;
+}
+
+.gh-graph-month {
+  white-space: nowrap;
+}
+
+.gh-graph-grid {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+  direction: ltr;
+}
+
+.gh-graph-week {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+}
+
+.gh-graph-day {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--gh-cell-0);
+  border: 1px solid var(--line);
+  transition: transform 0.12s ease;
+}
+
+.gh-graph-day[data-level="1"] { background: var(--gh-cell-1); border-color: transparent; }
+.gh-graph-day[data-level="2"] { background: var(--gh-cell-2); border-color: transparent; }
+.gh-graph-day[data-level="3"] { background: var(--gh-cell-3); border-color: transparent; }
+.gh-graph-day[data-level="4"] { background: var(--gh-cell-4); border-color: transparent; }
+
+.gh-graph-day:hover,
+.gh-graph-day:focus-visible {
+  transform: scale(1.25);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.gh-pending-note {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gh-activity-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gh-legend-box {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+  background: var(--gh-cell-0);
+  border: 1px solid var(--line);
+}
+.gh-legend-box[data-level="1"] { background: var(--gh-cell-1); border-color: transparent; }
+.gh-legend-box[data-level="2"] { background: var(--gh-cell-2); border-color: transparent; }
+.gh-legend-box[data-level="3"] { background: var(--gh-cell-3); border-color: transparent; }
+.gh-legend-box[data-level="4"] { background: var(--gh-cell-4); border-color: transparent; }
+
+.gh-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gh-cta:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.gh-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+
+.gh-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.gh-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .gh-activity-card {
+    padding: 16px;
+  }
+}

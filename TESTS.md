@@ -12,3 +12,10 @@
 - [x] Managing Director & CEO role appears in both languages.
 - [x] Responsive CSS added for company profile and LinkedIn buttons.
 - [ ] Verify external links in a live browser after deployment.
+
+## v1.4.0 checks
+- [x] Added `#activity` section and navigation links on Persian (`index.html`) and English (`en/index.html`).
+- [x] Added `assets/github-activity.css` and `assets/github-activity.js` with light/dark theme variables and Persian/Gregorian calendar formatting.
+- [x] Added `scripts/fetch-contributions.mjs` and `.github/workflows/update-contributions.yml` reading only anonymized `contributionCalendar` counts.
+- [x] Verified JavaScript syntax with Node.js.
+- [ ] Add `GH_CONTRIB_TOKEN` secret (`read:user` scope) in GitHub repository settings and run workflow once after push.

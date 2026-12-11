@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0 — 2026-12-11
+- Added the Development Activity section (`#activity`) to both Persian and English pages.
+- Added an anonymized GitHub contribution graph widget (`assets/github-activity.css` and `assets/github-activity.js`) backed by static `data/contributions.json`.
+- Added GitHub Actions workflow (`.github/workflows/update-contributions.yml`) and zero-dependency Node script (`scripts/fetch-contributions.mjs`) to sync public and private contribution counts anonymously without exposing private repository names or code.
+
 ## v1.3.0 — 2026-12-11
 - Added the RootNet logo and a dedicated company profile section.
 - Added the RootNet company LinkedIn page and prominent personal LinkedIn links with a recognizable icon.
