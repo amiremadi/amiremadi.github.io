@@ -1,0 +1,14 @@
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('content').textContent), root=document.documentElement;
+try{root.dataset.theme=localStorage.getItem('theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){root.dataset.theme='light'}
+$('theme').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}});
+const form=$('discussion'), current=()=>Number(form.elements.topic.value);
+function invalidate(){$('result').hidden=true;$('status').textContent=''}
+form.addEventListener('input',()=>{invalidate();const i=current();$('chosen').textContent=d.topics[i];$('points').replaceChildren(...d.points[i].map(t=>{const li=document.createElement('li');li.textContent=t;return li}))});
+form.addEventListener('submit',e=>{e.preventDefault();const problem=$('problem').value.trim();if(!problem){$('problem').focus();return}const message=[d.topic+': '+d.topics[current()],d.scale+': '+$('scale').value,d.desc+':',problem].join('\n');$('preview').textContent=message;$('email').href='mailto:emadi.it@gmail.com?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(message);$('result').hidden=false;$('status').textContent=d.ready});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('status').textContent=d.copied}catch(e){const range=document.createRange();range.selectNodeContents($('preview'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('status').textContent=d.failed}});
+
+const b=JSON.parse($('business-content').textContent), bf=$('business-form');
+bf.addEventListener('input',()=>{$('business-result').hidden=true;$('business-status').textContent='';$('business-example').textContent=b.suggestions[Number($('sector').value)]});
+bf.addEventListener('submit',ev=>{ev.preventDefault();const detail=$('business-problem').value.trim();if(!detail){$('business-problem').focus();return}const choices=[...bf.querySelectorAll('input[name=challenge]:checked')].map(x=>b.challenges[Number(x.value)]);const msg=[b.sector+': '+b.sectors[Number($('sector').value)],b.challenge+': '+choices.join(', '),b.desc+':',detail].join('\n');$('business-preview').textContent=msg;$('business-email').href='mailto:emadi.it@gmail.com?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(msg);$('business-result').hidden=false;$('business-status').textContent=b.ready});
+$('business-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('business-preview').textContent);$('business-status').textContent=b.copied}catch(e){const r=document.createRange();r.selectNodeContents($('business-preview'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('business-status').textContent=b.failed}});
